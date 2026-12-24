@@ -1,23 +1,21 @@
-// To-dos are kept in localStorage as [{ id, text, completed }]
-export const STORAGE_KEY = 'today-todos';
+import { createStore } from '../../store.js';
 
-export const loadTodos = () => {
-    try {
-        const todos = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(todos) ? todos : [];
-    } catch {
-        return [];
-    }
+// To-dos are kept as [{ id, text, completed }]
+export const cleanTodos = (stored = []) => {
+    if (!Array.isArray(stored)) throw new Error('Not a list of to-dos');
+    return stored
+        .filter((todo) => typeof todo?.text === 'string' && Number.isInteger(todo.id))
+        .map(({ id, text, completed }) => ({ id, text, completed: Boolean(completed) }));
 };
 
-// Returns false when the browser refuses to store (full or blocked)
-export const saveTodos = (todos) => {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-        return true;
-    } catch {
-        return false;
-    }
+// Based on the time, so the id of a deleted task is never used again
+export const newId = (todos) => Math.max(Date.now(), ...todos.map((todo) => todo.id + 1));
+
+// Puts removed tasks, as [{ index, todo }], back where they were
+export const putBack = (todos, removed) => {
+    const result = [...todos];
+    removed.forEach(({ index, todo }) => result.splice(index, 0, todo));
+    return result;
 };
 
-export const nextId = (todos) => Math.max(0, ...todos.map((todo) => todo.id)) + 1;
+export const todosStore = createStore('today-todos', cleanTodos);

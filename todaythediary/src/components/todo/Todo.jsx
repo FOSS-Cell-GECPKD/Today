@@ -1,76 +1,96 @@
-import React, { useEffect, useState } from 'react';
-import '../notebook.css';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import '../page.css';
 import './Todo.css';
+import { useStore } from '../../store';
+import PageStatus from '../PageStatus';
 import Form from './Form';
 import TodoList from './TodoList';
-import { STORAGE_KEY, loadTodos, nextId, saveTodos } from './todos';
+import { newId, putBack, todosStore } from './todos';
 
 const filters = [
-    { id: 'all', label: 'All', empty: 'Nothing to do yet.', test: () => true },
+    { id: 'all', label: 'All', empty: '', test: () => true },
     { id: 'active', label: 'To do', empty: 'All done!', test: (todo) => !todo.completed },
     { id: 'done', label: 'Done', empty: 'Nothing finished yet.', test: (todo) => todo.completed },
 ];
 
 const Todo = () => {
-    const [todos, setTodos] = useState(loadTodos);
+    const { value: todos, saveFailed } = useStore(todosStore);
     const [filterId, setFilterId] = useState('all');
-    const [saveFailed, setSaveFailed] = useState(false);
+    const [undo, setUndo] = useState(null);
+    const list = useRef(null);
 
-    // Pick up changes made in another tab
     useEffect(() => {
-        const onStorage = (e) => {
-            if (e.key === STORAGE_KEY || e.key === null) setTodos(loadTodos());
-        };
-        window.addEventListener('storage', onStorage);
-        return () => window.removeEventListener('storage', onStorage);
+        document.title = 'To-do · Today';
     }, []);
 
-    const update = (next) => {
-        setTodos(next);
-        setSaveFailed(!saveTodos(next));
+    const update = (change) => {
+        setUndo(null);
+        todosStore.update(change);
     };
 
     const addTodo = (text) => {
-        update([...todos, { id: nextId(todos), text, completed: false }]);
-        // A new task is not done, so make sure it can be seen
-        if (filterId === 'done') setFilterId('all');
+        flushSync(() => {
+            update((latest) => [...latest, { id: newId(latest), text, completed: false }]);
+            // A new task is not done, so make sure it can be seen
+            if (filterId === 'done') setFilterId('all');
+        });
+        list.current.lastElementChild.scrollIntoView({ block: 'nearest' });
     };
-    const toggleTodo = (id) =>
-        update(todos.map((todo) => (todo.id === id ? { ...todo, completed: !todo.completed } : todo)));
-    const deleteTodo = (id) => update(todos.filter((todo) => todo.id !== id));
-    const clearDone = () => update(todos.filter((todo) => !todo.completed));
+
+    const changeTodo = (id, changes) =>
+        update((latest) => latest.map((todo) => (todo.id === id ? { ...todo, ...changes } : todo)));
+
+    const removeTodos = (test, message) => {
+        const removed = todos.map((todo, index) => ({ index, todo })).filter(({ todo }) => test(todo));
+        update((latest) => latest.filter((todo) => !test(todo)));
+        setUndo({ message, restore: () => update((latest) => putBack(latest, removed)) });
+    };
 
     const filter = filters.find(({ id }) => id === filterId);
     const done = todos.filter((todo) => todo.completed).length;
 
-    let status = todos.length > 0 ? `${done} of ${todos.length} done` : '';
-    if (saveFailed) status = 'Could not save. Your browser storage is full or blocked.';
-
     return (
-        <div className="notebook todo">
-            <main className="notebook-page">
-                <div className="notebook-bar" role="group" aria-label="Show">
-                    {filters.map(({ id, label }) => (
-                        <button key={id} type="button" aria-pressed={id === filterId} onClick={() => setFilterId(id)}>
-                            {label}
+        <div className="page todo">
+            <main className="page-main">
+                <div className="page-bar">
+                    <h1>To-do</h1>
+                    <div className="todo-filters" role="group" aria-label="Show">
+                        {filters.map(({ id, label }) => (
+                            <button key={id} type="button" aria-pressed={id === filterId} onClick={() => setFilterId(id)}>
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                <Form onAdd={addTodo} />
+                <TodoList
+                    ref={list}
+                    todos={todos.filter(filter.test)}
+                    emptyText={todos.length === 0 ? 'Nothing to do yet.' : filter.empty}
+                    onChange={changeTodo}
+                    onDelete={(todo) => removeTodos(({ id }) => id === todo.id, `Deleted “${todo.text}”.`)}
+                />
+
+                <div className="page-bar">
+                    <PageStatus saveFailed={saveFailed} undo={undo}>
+                        {todos.length > 0 && `${done} of ${todos.length} done`}
+                    </PageStatus>
+                    {done > 0 && (
+                        <button
+                            type="button"
+                            className="page-danger"
+                            onClick={() =>
+                                removeTodos(
+                                    (todo) => todo.completed,
+                                    `Cleared ${done} finished ${done === 1 ? 'task' : 'tasks'}.`
+                                )
+                            }
+                        >
+                            Clear done
                         </button>
-                    ))}
-                </div>
-
-                <div className="notebook-paper">
-                    <h2>To-do List</h2>
-                    <Form onAdd={addTodo} />
-                    <TodoList
-                        todos={todos.filter(filter.test)}
-                        emptyText={filter.empty}
-                        onToggle={toggleTodo}
-                        onDelete={deleteTodo}
-                    />
-                </div>
-
-                <div className="notebook-bar">
-                    <span role="status" className={`notebook-status ${saveFailed ? 'notebook-error' : ''}`}>{status}</span>
-                    {done > 0 && <button type="button" className="notebook-danger" onClick={clearDone}>Clear done</button>}
+                    )}
                 </div>
             </main>
         </div>
