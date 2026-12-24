@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PageStatus from '../PageStatus';
 import { isBlank } from './entries';
 

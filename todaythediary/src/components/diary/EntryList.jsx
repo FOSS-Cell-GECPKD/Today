@@ -1,4 +1,4 @@
-import React, { memo, useState } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router';
 import { formatLong, formatShort } from '../../dates';
 import { isBlank } from './entries';

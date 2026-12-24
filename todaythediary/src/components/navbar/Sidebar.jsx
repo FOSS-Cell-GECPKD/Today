@@ -1,4 +1,3 @@
-import React from 'react'
 import { NavLink } from "react-router";
 import { AiOutlineClose } from 'react-icons/ai';
 import Backup from './Backup';

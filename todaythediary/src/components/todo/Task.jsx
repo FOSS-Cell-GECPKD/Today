@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AiOutlineClose, AiOutlineEdit } from 'react-icons/ai';
 

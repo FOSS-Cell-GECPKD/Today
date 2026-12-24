@@ -1,4 +1,3 @@
-import React from 'react';
 import Task from './Task';
 
 const TodoList = ({ ref, todos, emptyText, onChange, onDelete }) => (

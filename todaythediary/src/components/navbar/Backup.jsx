@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { createBackup, mergeEntries, mergeTodos, readBackup } from '../../backup';
 import { toKey } from '../../dates';
 import { entriesStore } from '../diary/entries';

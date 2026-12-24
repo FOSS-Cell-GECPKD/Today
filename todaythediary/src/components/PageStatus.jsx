@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 // The message at the bottom of a page, with an Undo button after something was removed.
 // `undo` is { message, restore } or null.
