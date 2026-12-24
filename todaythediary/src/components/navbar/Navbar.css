@@ -5,32 +5,107 @@
   align-items: center;
   padding: 0;
 }
-
-.menu-bars {
-  margin-left: 1rem;
+.menu-button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
   font-size: 2rem;
-  background:none;
+  color: white;
+  background: none;
+  border: none;
+  border-radius: 10px;
+}
+.menu-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.menu-button:focus-visible,
+.sidebar a:focus-visible {
+  outline: 3px solid rgb(11, 212, 162);
+  outline-offset: -3px;
 }
 
-.nav-menu {
-  width: 250px;
+/* overlay and display are part of the transition so closing animates too */
+.sidebar {
+  width: min(16rem, 80vw);
   height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  color: white;
+  background: #212529;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+.sidebar[open] {
+  transform: none;
+}
+.sidebar::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+.sidebar[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .sidebar[open] {
+    transform: translateX(-100%);
+  }
+  .sidebar[open]::backdrop {
+    opacity: 0;
+  }
+}
+.sidebar-content {
+  min-height: 100%;
   display: flex;
-  justify-content: center;
-  position: fixed;
-  top: 0;
-  left: -100%;
-  transition: 850ms;
-}
-
-.nav-menu.active {
-  left: 0;
-  transition: 350ms;
-}
-
-.navbar-toggle {
-  margin-left: auto;
-  height: 80px;
-  justify-content: end;
+  flex-direction: column;
   align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+.sidebar-close {
+  align-self: flex-end;
+}
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.sidebar .sidebar-brand {
+  padding: 0 1rem;
+  font-family: 'Aladin', cursive;
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+.profile {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.sidebar nav {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sidebar nav a {
+  padding: 0.5rem 1rem;
+  font-size: 1.75rem;
+  font-weight: 300;
+  text-align: center;
+}
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.sidebar nav a.active {
+  background: white;
+  color: black;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar::backdrop {
+    transition: none;
+  }
 }

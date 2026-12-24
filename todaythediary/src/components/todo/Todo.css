@@ -1,97 +1,77 @@
-* {
+.todo-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.notebook .todo-form .notebook-title {
+  flex: 1;
+  min-width: 0;
+  border-bottom: none;
+}
+.todo-list {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-body {
-  background-image: white;
-  color: black;
-  min-height: 100vh;
-}
-header {
-  font-size: 3rem;
-  font-style: oblique;
-  text-decoration: underline;
-  
-}
-header,
-form {
-  min-height: 20vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-form input,
-form button {
-  padding: 0.5rem;
-  font-size: 2rem;
-  border: 2px solid black;
-  background: white;
-  border-radius: 10px 0px 0px 10px;
-  outline: none;
-}
-form button {
-  color: black;
-  background: #f7fffe;
-  cursor: pointer;
-  transition: all 0.5s ease;
-  border-radius: 0px 10px 10px 0px;
-  display: flex;
-  padding: 16px;
-  border-left: none;
-
-}
-form button:hover {
-  background: black;
-  color: white;
-  border-left: none;
-}
-.todo-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.todo-list {
-  min-width: 30%;
   list-style: none;
-}
-
-.todo {
-  margin: 0.5rem;
-  background:rgb(221, 221, 221);
-  font-size: 1.5rem;
-  color: black;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: all 1s ease;
-}
-
-.todo li {
-  flex: 1;
-}
-
-.delete-btn,
-.complete-btn {
-  background: rgb(253, 86, 86);
-  color: white;
-  border: none;
-  padding: 1rem;
-  cursor: pointer;
-  font-size: 1rem;
-}
-.complete-btn {
-  background: rgb(11, 212, 162);
+  overflow-y: auto;
 }
 .todo-item {
-  padding: 0rem 0.5rem;
-  color: rgb(0, 0, 0);
+  display: flex;
+  align-items: flex-start;
+  padding-right: 1rem;
 }
-
-.completed {
-  font-style: italic;
+.todo-item label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  cursor: pointer;
+}
+/* The checkbox sits in the margin, left of the red line */
+.notebook .todo-item input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: calc((var(--row) - 1.25rem) / 2) calc((var(--margin-line) - 1.25rem) / 2);
+  accent-color: rgb(6, 125, 96);
+  cursor: pointer;
+}
+.todo-item span {
+  min-width: 0;
+  padding-left: 1rem;
+  overflow-wrap: anywhere;
+}
+.todo-item.completed span {
+  color: rgb(95, 95, 95);
   text-decoration: line-through;
-  color: green;
+}
+.notebook .todo-item button {
+  flex: none;
+  width: var(--row);
+  height: calc(var(--row) - 1px);
+  padding: 0;
+  line-height: 1;
+  color: rgb(95, 95, 95);
+  background: none;
+  border: none;
+}
+.notebook .todo-item button:focus-visible {
+  outline-offset: -3px;
+}
+.todo-empty {
+  padding: 0 1rem 0 calc(var(--margin-line) + 1rem);
+  color: rgb(95, 95, 95);
 }
 
+@media (max-width: 767px) {
+  /* Room for the checkbox */
+  .todo {
+    --margin-line: 2.5rem;
+  }
+  .todo-item span {
+    padding-left: 0.75rem;
+  }
+  .todo-empty {
+    padding-left: calc(var(--margin-line) + 0.75rem);
+  }
+}
