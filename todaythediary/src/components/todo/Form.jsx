@@ -15,13 +15,12 @@ const Form = ({ onAdd }) => {
         <form className="todo-form" onSubmit={submitTodoHandler}>
             <input
                 type="text"
-                className="notebook-title"
                 aria-label="New task"
-                placeholder="What to do today..."
+                placeholder="Add a task..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
             />
-            <button type="submit" className="todo-button" disabled={!text}>Add</button>
+            <button type="submit" className="todo-button page-primary" disabled={!text}>Add</button>
         </form>
     );
 };

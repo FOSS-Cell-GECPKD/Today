@@ -10,11 +10,9 @@ export const Main = () => {
         <div>
             <NavBar />
             <Routes>
-                <Route path='/' element={<Navigate to="/diary" replace />} />
-                <Route path='/home' element={null} />
-                <Route path='/diary' element={<Diary />} />
+                <Route path='/diary/:date?' element={<Diary />} />
                 <Route path='/todo' element={<Todo />} />
-                <Route path='*' element={<Navigate to="/home" replace />} />
+                <Route path='*' element={<Navigate to="/diary" replace />} />
             </Routes>
         </div>
     )

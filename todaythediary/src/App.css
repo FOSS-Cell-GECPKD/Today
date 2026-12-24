@@ -1,9 +1,11 @@
+:root {
+  --ink: #1a1a1a;
+  --muted: #666;
+  --line: #e6e6e6;
+  --hover: #f3f3f3;
+  --danger: #b91c1c;
+  --bar-height: 3.5rem;
+}
 body {
   overflow: hidden;
-}
-.mainbar {
-  height: 6rem !important;
-}
-.showtext {
-  margin: 1.6rem 1rem 1rem 2rem;
 }

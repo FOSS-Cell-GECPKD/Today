@@ -1,40 +1,19 @@
-// Entries are kept in localStorage as { 'YYYY-MM-DD': { title, text } }
-export const STORAGE_KEY = 'today-diary-entries';
+import { isDay } from '../../dates.js';
+import { createStore } from '../../store.js';
 
-// Uses the local date; toISOString() would give the UTC day
-export const toKey = (date) => {
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${date.getFullYear()}-${month}-${day}`;
+const asText = (value) => (typeof value === 'string' ? value : '');
+
+// Entries are kept as { 'YYYY-MM-DD': { title, text } }
+export const cleanEntries = (stored = {}) => {
+    if (stored === null || typeof stored !== 'object' || Array.isArray(stored)) throw new Error('Not diary entries');
+    return Object.fromEntries(
+        Object.entries(stored)
+            .filter(([date, entry]) => isDay(date) && entry !== null && typeof entry === 'object')
+            .map(([date, entry]) => [date, { ...entry, title: asText(entry.title), text: asText(entry.text) }])
+    );
 };
 
-export const fromKey = (key) => {
-    const [year, month, day] = key.split('-').map(Number);
-    return new Date(year, month - 1, day);
-};
+// A day without an entry, or with only spaces
+export const isBlank = (entry) => !entry?.title.trim() && !entry?.text.trim();
 
-export const shiftDay = (key, days) => {
-    const date = fromKey(key);
-    date.setDate(date.getDate() + days);
-    return toKey(date);
-};
-
-export const formatDate = (key, options) => fromKey(key).toLocaleDateString(undefined, options);
-
-export const loadEntries = () => {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    } catch {
-        return {};
-    }
-};
-
-// Returns false when the browser refuses to store (full or blocked)
-export const saveEntries = (entries) => {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-        return true;
-    } catch {
-        return false;
-    }
-};
+export const entriesStore = createStore('today-diary-entries', cleanEntries);

@@ -1,74 +1,90 @@
-/* Past entries */
+/* The open entry */
+.diary .diary-title {
+  padding: 0;
+  font-size: 1.25rem;
+}
+.diary-text {
+  flex: 1 0 14rem;
+  color: var(--ink);
+  background: none;
+  border: none;
+  resize: none;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Past entries, on the left */
 .diary-list {
-  flex: 0 0 18rem;
+  order: -1;
+  flex: 0 0 16rem;
+  min-width: 0; /* or a long title would stretch the list */
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem 1rem;
-  border-right: 2px solid black;
+  gap: 0.75rem;
+  padding: 2rem 0.75rem 1rem;
+  border-right: 1px solid var(--line);
+}
+.diary .diary-list input {
+  background: var(--hover);
+}
+.diary-list p {
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 .diary-list ul {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   list-style: none;
-  padding: 0;
 }
-.diary-list li {
-  margin-bottom: 0.5rem;
+.diary-list a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 6px;
 }
-.diary .diary-list li button {
-  width: 100%;
-  text-align: left;
-  background: rgb(221, 221, 221);
-  border-color: transparent;
+.diary-list a:hover,
+.diary-list a[aria-current] {
+  background: var(--hover);
 }
-.diary .diary-list li button:hover {
-  color: black;
-  background: rgb(221, 221, 221);
-  border-color: black;
-}
-.diary .diary-list li button[aria-current] {
-  background: black;
-  color: white;
-}
-.diary .diary-list li button:focus-visible {
-  outline-offset: -4px;
+.diary-list a:focus-visible {
+  outline-offset: -2px;
 }
 .diary-list-date {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 .diary-list-title {
   display: block;
-  font-size: 1.1rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* The open page */
-.diary-dates input {
-  margin-left: auto;
-}
-.diary-text {
-  padding: 0 1.5rem 0 calc(var(--margin-line) + 1rem);
-  border: none;
-  resize: none;
-}
-
 @media (max-width: 767px) {
   .diary {
-    flex-direction: column-reverse;
-    justify-content: flex-end;
+    flex-direction: column;
   }
+  /* Grows with the text where the browser can, so there is one thing to scroll instead of two */
   .diary-text {
-    padding-left: calc(var(--margin-line) + 0.75rem);
-    padding-right: 1rem;
+    flex: none;
+    height: 20rem;
+  }
+  @supports (field-sizing: content) {
+    .diary-text {
+      field-sizing: content;
+      height: auto;
+      min-height: 20rem;
+    }
   }
   .diary-list {
+    order: 0;
     flex: none;
+    padding: 1rem;
     border-right: none;
-    border-top: 2px solid black;
+    border-top: 1px solid var(--line);
   }
 }

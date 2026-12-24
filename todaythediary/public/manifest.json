@@ -1,5 +1,10 @@
 {
   "short_name": "Today",
-  "name": "Today"
-
+  "name": "Today",
+  "description": "A simple diary and to-do list",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }]
 }

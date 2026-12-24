@@ -1,39 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Aladin&display=swap');
-.navbar {
-  height: 80px;
-  justify-content: start;
+.topbar {
+  height: var(--bar-height);
+  display: flex;
   align-items: center;
-  padding: 0;
+  gap: 0.5rem;
+  padding: 0 1.25rem 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.topbar-name {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.topbar-date {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 .menu-button {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  font-size: 2rem;
-  color: white;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.1rem;
+  color: var(--ink);
   background: none;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .menu-button:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--hover);
+}
+.topbar-name:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 .menu-button:focus-visible,
-.sidebar a:focus-visible {
-  outline: 3px solid rgb(11, 212, 162);
-  outline-offset: -3px;
+.sidebar a:focus-visible,
+.backup button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
 }
 
 /* overlay and display are part of the transition so closing animates too */
 .sidebar {
-  width: min(16rem, 80vw);
+  width: min(15rem, 80vw);
   height: 100vh;
   height: 100dvh;
   max-height: none;
   border: none;
-  color: white;
-  background: #212529;
+  color: var(--ink);
+  background: white;
   overflow-y: auto;
   overscroll-behavior: contain;
   transform: translateX(-100%);
@@ -43,7 +60,7 @@
   transform: none;
 }
 .sidebar::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.25);
   opacity: 0;
   transition: opacity 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
 }
@@ -58,50 +75,54 @@
     opacity: 0;
   }
 }
+/* The close button lands exactly where the menu button was */
 .sidebar-content {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-}
-.sidebar-close {
-  align-self: flex-end;
-}
-.sidebar a {
-  color: white;
-  text-decoration: none;
-  border-radius: 10px;
-}
-.sidebar .sidebar-brand {
-  padding: 0 1rem;
-  font-family: 'Aladin', cursive;
-  font-size: 3.2rem;
-  line-height: 1.2;
-}
-.profile {
-  border-radius: 50%;
-  object-fit: cover;
+  padding: calc((var(--bar-height) - 2.75rem) / 2) 0.5rem 1rem;
 }
 .sidebar nav {
-  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  margin-top: 0.75rem;
 }
 .sidebar nav a {
-  padding: 0.5rem 1rem;
-  font-size: 1.75rem;
-  font-weight: 300;
-  text-align: center;
+  padding: 0.6rem 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 6px;
 }
-.sidebar nav a:hover {
-  background: rgba(255, 255, 255, 0.15);
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  color: var(--ink);
+  background: var(--hover);
 }
 .sidebar nav a.active {
-  background: white;
-  color: black;
+  font-weight: 600;
+}
+.backup {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: 0.875rem;
+}
+.backup p {
+  padding: 0.25rem 0.9rem;
+  color: var(--muted);
+}
+.backup button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.9rem;
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 6px;
+}
+.backup button:hover {
+  background: var(--hover);
 }
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
